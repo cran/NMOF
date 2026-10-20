@@ -175,5 +175,3 @@ system.time({
 ### code chunk number 16: vectorise.Rnw:274-275
 ###################################################
 all.equal(R1, R2)  ## ... should be TRUE
-
-

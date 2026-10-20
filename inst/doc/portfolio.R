@@ -22,7 +22,7 @@ library("NMOF")
 
 
 ###################################################
-### code chunk number 3: portfolio.Rnw:58-72
+### code chunk number 3: portfolio.Rnw:58-71
 ###################################################
 var <- structure(
     c(0.000988087100677907, -0.0000179669410403153, 0.000368923882626859,
@@ -34,10 +34,9 @@ var <- structure(
       0.000265780633005374, 0.000132611196599808, 0.000262742052359594,
       0.0000283532159921211, 0.000188824454515841, 0.000132611196599808,
       0.00025948420130626),
-    .Dim = c(5L, 5L),
-    .Dimnames = list(c("CBK.DE", "VOW.DE", "CON.DE", "LIN.DE", "MUV2.DE"),
-                     c("CBK.DE", "VOW.DE", "CON.DE", "LIN.DE", "MUV2.DE")))
-
+    dim = c(5L, 5L),
+    dimnames = list(c("CBK.DE", "VOW.DE", "CON.DE", "LIN.DE", "MUV2.DE"),
+                    c("CBK.DE", "VOW.DE", "CON.DE", "LIN.DE", "MUV2.DE")))
 
 
 ###################################################
@@ -53,7 +52,7 @@ minvar(var, wmin = 0, wmax = 0.5)
 
 
 ###################################################
-### code chunk number 6: portfolio.Rnw:100-103
+### code chunk number 6: portfolio.Rnw:99-102
 ###################################################
 minvar(var,
        wmin = c(0.1, 0, 0, 0, 0), ## enforce at least 10% weight in CBK.DE
@@ -61,7 +60,7 @@ minvar(var,
 
 
 ###################################################
-### code chunk number 7: portfolio.Rnw:106-109
+### code chunk number 7: portfolio.Rnw:105-108
 ###################################################
 minvar(var, wmin = -Inf, wmax = Inf)   ## no bounds
 minvar(var, wmin = -Inf, wmax = 0.45)  ## no lower bounds
@@ -80,7 +79,7 @@ minvar(var, wmin = 0, wmax = 0.40,
 
 
 ###################################################
-### code chunk number 9: portfolio.Rnw:123-129
+### code chunk number 9: portfolio.Rnw:122-128
 ###################################################
 ## group A consists of asset 1 only,   and must have weight [0.25,0.30]
 ## group B consists of assets 4 and 5, and must have weight [0.10,0.20]
@@ -134,7 +133,7 @@ if (requireNamespace("quadprog")) {
 
 
 ###################################################
-### code chunk number 13: portfolio.Rnw:213-222
+### code chunk number 13: portfolio.Rnw:212-221
 ###################################################
 ns <- 120
 R <- randomReturns(na = 1 + 10,  ## first asset is the benchmark
@@ -162,9 +161,16 @@ if (requireNamespace("Rglpk")) { ## example requires "Rglpk" package
 ###################################################
 ### code chunk number 15: minMAD
 ###################################################
-ns <- 5000  ## number of scenarios
-na <- 5    ## nunber of assets
+ns <- 1000  ## number of scenarios
+na <- 5     ## nunber of assets
 R <- randomReturns(na, ns, sd = 0.01, rho = 0.5)
 minMAD(R = R)
 
 
+###################################################
+### code chunk number 16: minMAD
+###################################################
+ns <- 100   ## number of scenarios
+na <- 5     ## nunber of assets
+R <- randomReturns(na, ns, sd = 0.01, rho = 0.5)
+maxMinR(R = R)

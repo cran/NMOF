@@ -1,4 +1,5 @@
 ## -*- truncate-lines: t; -*-
+## Copyright (C) 2010-26  Enrico Schumann
 
 erc <- function(cov,  wmin = 0, wmax = 1, method = "ls") {
 
@@ -280,6 +281,7 @@ function(na, groups, groups.wmin, groups.wmax) {
          b.ineq = b.ineq)
 }
 
+
 minCVaR <- function(R,
                     q = 0.1,
                     wmin = 0,
@@ -366,13 +368,14 @@ minCVaR <- function(R,
         ans <- sol.lp$solution[2:(1+na)]
         attr(ans, "LP") <- sol.lp
     } else if (tolower(method) == "ls") {
-        message("Not implemented. See http://enricoschumann.net/notes/minimising-conditional-var.html")
+        message("Not implemented. See https://enricoschumann.net/notes/minimising-conditional-var.html")
         ans <- invisible(NULL)
     } else {
         stop("method ", sQuote(method), " not supported")
     }
     ans
 }
+
 
 trackingPortfolio <- function(var, wmin = 0, wmax = 1,
                               method = "qp", objective = "variance",
@@ -460,6 +463,7 @@ trackingPortfolio <- function(var, wmin = 0, wmax = 1,
     ans
 }
 
+
 maxSharpe <- function(m, var, min.return,
                       wmin = -Inf,
                       wmax = Inf,
@@ -517,6 +521,7 @@ maxSharpe <- function(m, var, min.return,
     ans <- qp_res$solution/sum(qp_res$solution)
     ans
 }
+
 
 minMAD <- function(R,
                    wmin = 0,
@@ -607,6 +612,91 @@ minMAD <- function(R,
                           printDetail = FALSE,
                           printBar = FALSE),
                      R = R)$xbest
+    }
+
+    ans
+}
+
+maxMinR <- function(R,
+                    wmin = 0,
+                    wmax = 1,
+                    min.return = NULL,
+                    m = NULL,
+                    method = "lp",
+                    groups = NULL,
+                    groups.wmin = NULL,
+                    groups.wmax = NULL,
+                    Rglpk.control = list()) {
+
+    na <- ncol(R)
+    ns <- nrow(R)
+    if (!is.null(groups))
+        warning("group constraints not yet implemented")
+
+    if (method == "lp") {
+
+
+        control <- list(verbose = FALSE,
+                        presolve = FALSE)
+
+        control[names(Rglpk.control)] <- Rglpk.control
+
+
+        if (is.null(m))
+            m <- colMeans(R)
+
+        if (is.null(min.return))
+            min.return <- -Inf
+        f.obj <- c(rep(0, na), 1)
+
+        C <- rbind(
+            cbind(R, -1),      ## >= 0
+            c(rep(1, na), 0),  ## == 1
+            c(m, 0)            ## >= r
+        )
+
+        bounds <- list(lower = list(ind = c(seq_len(na), na + 1),
+                                    val = c(rep(0, na), -Inf)))
+
+        rhs <- c(rep(   0, ns),    1, min.return)
+        dir <- c(rep(">=", ns), "==", ">=")
+
+        sol.lp <- Rglpk::Rglpk_solve_LP(f.obj,
+                                        mat = C,
+                                        bounds = bounds,
+                                        dir = dir,
+                                        rhs = rhs,
+                                        max = TRUE,
+                                        control = list(verbose = TRUE))
+        ans <- sol.lp$solution[seq_len(na)]
+
+    } else if (method == "ls") {
+
+        stepsize <- 0.01
+        nb <- function(x, ...) {
+            decrease <- which(x > wmin)
+            increase <- which(x < wmax)
+            i <- decrease[sample.int(length(decrease), size = 1L)]
+            j <- increase[sample.int(length(increase), size = 1L)]
+            stepsize <- stepsize * runif(1L)
+            stepsize <- min(x[i] - wmin, wmax - x[j], stepsize)
+            x[i] <- x[i] - stepsize
+            x[j] <- x[j] + stepsize
+            x
+        }
+
+        ans <- LSopt(
+            function(w, R) {
+                Rw <- R %*% w   ## compute portfolio returns under scenarios
+                -min(Rw)        ## minimize, so -max
+            },
+            list(x0 = rep(1/na, na),
+                 neighbour = nb,
+                 nI = 100000,
+                 printDetail = FALSE,
+                 printBar = FALSE),
+            R = R)$xbest
+
     }
 
     ans

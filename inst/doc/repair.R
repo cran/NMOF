@@ -183,5 +183,3 @@ for (i in 1:10) {
     x1 <- repairK(x, kmax, kmin)
     printK(x1)
 }
-
-

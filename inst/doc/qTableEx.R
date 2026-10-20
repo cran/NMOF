@@ -95,5 +95,3 @@ cat(qTable(X, yoffset = -0.025, unitlength = "5cm",
 cat(qTable(X, yoffset = -0.025, unitlength = "5cm",
            circlesize = 0.0125, xmin = -10, xmax = 10, dec = 2,
            funs = list()))
-
-

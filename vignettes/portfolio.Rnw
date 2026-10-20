@@ -66,10 +66,9 @@ var <- structure(
       0.000265780633005374, 0.000132611196599808, 0.000262742052359594,
       0.0000283532159921211, 0.000188824454515841, 0.000132611196599808,
       0.00025948420130626),
-    .Dim = c(5L, 5L),
-    .Dimnames = list(c("CBK.DE", "VOW.DE", "CON.DE", "LIN.DE", "MUV2.DE"),
-                     c("CBK.DE", "VOW.DE", "CON.DE", "LIN.DE", "MUV2.DE")))
-
+    dim = c(5L, 5L),
+    dimnames = list(c("CBK.DE", "VOW.DE", "CON.DE", "LIN.DE", "MUV2.DE"),
+                    c("CBK.DE", "VOW.DE", "CON.DE", "LIN.DE", "MUV2.DE")))
 @
 
 \noindent The function
@@ -80,7 +79,7 @@ constraints.  As example data, the variable
 \texttt{var} contains a small variance--covariance
 matrix, computed from daily returns of five German
 stocks.  The data are taken from
-\url{http://enricoschumann.net/data/gilli_accuracy.html}\,;
+\url{https://enricoschumann.net/data/gilli_accuracy.html}\,;
 the code to build the matrix is in the source file of
 this vignette.
 
@@ -231,7 +230,7 @@ Function
 portfolio that minimises conditional Value-at-Risk; its
 default method is the LP approach described in
 \citet{rockafellar2000}.  See \emph{Minimising
-  Conditional Value-at-Risk (CVaR)} (\url{http://enricoschumann.net/notes/minimising-conditional-var.html}) for more details
+  Conditional Value-at-Risk (CVaR)} (\url{https://enricoschumann.net/notes/minimising-conditional-var.html}) for more details
 
 <<minCVaR>>=
 ns <- 5000  ## number of scenarios
@@ -253,10 +252,25 @@ computes a portfolio that minimises the mean
 absolute-deviation of portfolio returns, as described
 in \citet{Konno1991}.
 <<minMAD>>=
-ns <- 5000  ## number of scenarios
-na <- 5    ## nunber of assets
+ns <- 1000  ## number of scenarios
+na <- 5     ## nunber of assets
 R <- randomReturns(na, ns, sd = 0.01, rho = 0.5)
 minMAD(R = R)
+@
+
+
+\section{Maximum minimum-return portfolio}
+
+Function
+\texttt{maxMinR}\marginpar{\footnotesize\texttt{maxMinR}}
+computes a portfolio that maximises the minimum
+return for a given scenario set, as described
+in \citet{Young1998}.
+<<minMAD>>=
+ns <- 100   ## number of scenarios
+na <- 5     ## nunber of assets
+R <- randomReturns(na, ns, sd = 0.01, rho = 0.5)
+maxMinR(R = R)
 @
 
 

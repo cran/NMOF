@@ -128,5 +128,3 @@ sol <- SAopt(n_attacks, list(x0 = p0,
                              printBar = FALSE,
                              nS = 1000))
 print_board(sol$xbest)
-
-

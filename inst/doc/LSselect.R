@@ -115,5 +115,3 @@ for (i in seq_len(nRuns))
 par(bty = "n", las = 1, tck = 0.01, mar = c(4,4,1,1))
 plot(ecdf(allResOF), xlab = "x: Portfolio volatility", pch = 21,
      main = "")
-
-

@@ -353,5 +353,3 @@ legend(x = "topright", legend = c("true yields", "DE", "nlminb"),
 ###################################################
 ## whereToLook <- system.file("NMOFex/NMOFman.R", package = "NMOF")
 ## file.show(whereToLook, title = "NMOF examples")
-
-

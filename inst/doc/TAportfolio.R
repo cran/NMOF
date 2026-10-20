@@ -243,5 +243,3 @@ system.time(res3 <- TAopt(OF, algo, data))
 ### code chunk number 20: TAportfolio.Rnw:287-288
 ###################################################
 res3$xbest$w[200:201]
-
-

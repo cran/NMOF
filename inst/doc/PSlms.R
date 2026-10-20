@@ -140,5 +140,3 @@ t2de <- system.time(solDE <- DEopt(OF = OF, algo = de, Data = Data))
 ###################################################
 t1ps[[3L]]/t2ps[[3L]]  ## PS
 t1de[[3L]]/t2de[[3L]]  ## DE
-
-

@@ -29,15 +29,15 @@ cat(paste(strwrap(x$results[,"Title"], exdent = 2), collapse = "\n"))
 
 
 ###################################################
-### code chunk number 5: An_overview.Rnw:157-160 (eval = FALSE)
+### code chunk number 5: An_overview.Rnw:155-158 (eval = FALSE)
 ###################################################
 ## install.packages("NMOF",
-##                  repos = c("http://enricoschumann.net/R",
+##                  repos = c("https://enricoschumann.net/R",
 ##                            getOption("repos")))
 
 
 ###################################################
-### code chunk number 6: An_overview.Rnw:183-190 (eval = FALSE)
+### code chunk number 6: An_overview.Rnw:181-188 (eval = FALSE)
 ###################################################
 ## test.rep <- readLines(system.file("unitTests/test_results.txt",
 ##                                   package = "NMOF"))
@@ -49,10 +49,8 @@ cat(paste(strwrap(x$results[,"Title"], exdent = 2), collapse = "\n"))
 
 
 ###################################################
-### code chunk number 7: An_overview.Rnw:218-221 (eval = FALSE)
+### code chunk number 7: An_overview.Rnw:216-219 (eval = FALSE)
 ###################################################
 ## library("utils")
 ## bug.report("[NMOF] Unexpected behaviour in function XXX",
 ##             maintainer("NMOF"), package = "NMOF")
-
-

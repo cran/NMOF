@@ -15,9 +15,9 @@ if (requireNamespace("quadprog") &&
           0.000265780633005374, 0.000132611196599808, 0.000262742052359594,
           0.0000283532159921211, 0.000188824454515841, 0.000132611196599808,
           0.00025948420130626),
-        .Dim = c(5L, 5L),
-        .Dimnames = list(c("CBK.DE", "VOW.DE", "CON.DE", "LIN.DE", "MUV2.DE"),
-                         c("CBK.DE", "VOW.DE", "CON.DE", "LIN.DE", "MUV2.DE")))
+        dim = c(5L, 5L),
+        dimnames = list(c("CBK.DE", "VOW.DE", "CON.DE", "LIN.DE", "MUV2.DE"),
+                        c("CBK.DE", "VOW.DE", "CON.DE", "LIN.DE", "MUV2.DE")))
 
 
     res <- minvar(var, wmin = 0, wmax = 0.25)
@@ -161,4 +161,21 @@ if (requireNamespace("quadprog") &&
             expect_true(sum(opt[5:8]) <= 0.55 + 1e-9)
         }
     }
+}
+
+if (requireNamespace("Rglpk")) {
+
+    na <- 10
+    ns <- 20
+    R <- randomReturns(na = na, ns = ns, sd = 0.01,
+                       mean = 0.01, rho = .5)
+    w1 <- maxMinR(R)
+
+    w2 <- maxMinR(R, method = "ls")
+
+    min(R %*% w1)
+    min(R %*% w2)
+
+    round(w1, 6)
+    round(w2, 6)
 }
